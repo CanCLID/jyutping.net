@@ -55,12 +55,40 @@
     <main class="flex-grow flex items-stretch justify-center mb-2 sm:m-8">
       <div class="bg-sky-50 flex flex-col gap-4 p-8 sm:rounded-md w-full sm:max-w-2xl sm:shadow-sm">
         <h1 class="text-4xl text-center">粵拼轉換器</h1>
-        <a href="/" class="btn btn-secondary btn-sm w-fit no-underline text-gray-50">返去 jyutping.net</a>
-        <div class="flex-1 flex flex-col">
-          <label for="cantonese-input">輸入粵文</label>
-          <textarea id="cantonese-input" class="focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent"></textarea>
+        <div class="flex flex-col md:flex-row-reverse items-start md:items-center justify-between gap-4 peer">
+          <a href="/" class="btn btn-secondary btn-sm w-fit no-underline text-gray-50">返去 jyutping.net</a>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="label gap-1 cursor-pointer">
+              <input type="radio" name="display-mode" id="display-mode-separate" class="radio radio-sm radio-accent" checked />
+              <span class="label-text">分開顯示</span>
+            </label>
+            <label class="label gap-1 cursor-pointer">
+              <input type="radio" name="display-mode" id="display-mode-ruby-jyutping" class="radio radio-sm radio-accent" />
+              <span class="label-text">直接標注粵拼</span>
+            </label>
+            <label class="label gap-1 cursor-pointer">
+              <input type="radio" name="display-mode" id="display-mode-ruby-ipa" class="radio radio-sm radio-accent" />
+              <span class="label-text">直接標注國際音標（IPA）</span>
+            </label>
+          </div>
         </div>
         <div class="flex-1 flex flex-col">
+          <div class="flex items-center justify-between gap-2">
+            <label for="cantonese-input">輸入粵文</label>
+            <button class="btn-copy btn btn-sm flex gap-1.5 shadow-sm shadow-black/10 tooltip tooltip-success peer-has-[#display-mode-separate:checked]:[*_&]:hidden">
+              <div class="copy-icon"></div>
+              複製至剪貼簿
+            </button>
+          </div>
+          <div
+            id="cantonese-input"
+            class="flex-1 flex focus:[&>div]:outline-none focus:[&>div]:ring-2 focus:[&>div]:ring-blue-400 focus:[&>div]:border-transparent peer-has-[#display-mode-separate:not(:checked)]:[*_&]:text-2xl/loose [&>div]:peer-has-[#display-mode-separate:not(:checked)]:[*_&]:p-3 [&_rt]:font-jyutping [&_rt]:has-[+label_.show-tone-contours:checked]:font-jyutping-tone-contours [&_rt]:select-none [&_rt]:px-px [&_rt]:peer-has-[#display-mode-ruby-ipa:checked]:[*_&]:px-0.5"
+          ></div>
+          <label class="flex items-center gap-1.5 w-fit text-sm text-base-content has-[:not(:checked)]:text-opacity-70 cursor-pointer peer-has-[#display-mode-ruby-jyutping:not(:checked)]:[*_&]:hidden"
+            ><input type="checkbox" class="toggle toggle-sm show-tone-contours" />顯示調形</label
+          >
+        </div>
+        <div class="flex-[1.15] flex flex-col peer-has-[#display-mode-separate:not(:checked)]:hidden">
           <div class="flex items-center justify-between gap-2">
             <label for="jyutping-output">輸出粵拼</label>
             <button class="btn-copy btn btn-sm flex gap-1.5 shadow-sm shadow-black/10 tooltip tooltip-success">
@@ -68,12 +96,12 @@
               複製至剪貼簿
             </button>
           </div>
-          <output id="jyutping-output" class="font-jyutping has-[+label_#show-tone-contours:checked]:font-jyutping-tone-contours"></output>
+          <output id="jyutping-output" class="font-jyutping has-[+label_.show-tone-contours:checked]:font-jyutping-tone-contours"></output>
           <label class="flex items-center gap-1 w-fit text-xs text-base-content has-[:not(:checked)]:text-opacity-70 cursor-pointer"
-            ><input type="checkbox" id="show-tone-contours" class="toggle toggle-xs" />顯示調形</label
+            ><input type="checkbox" class="toggle toggle-xs show-tone-contours" />顯示調形</label
           >
         </div>
-        <div class="flex-1 flex flex-col">
+        <div class="flex-1 flex flex-col peer-has-[#display-mode-separate:not(:checked)]:hidden">
           <div class="flex items-center justify-between gap-2">
             <label for="ipa-output">輸出國際音標（IPA）</label>
             <button class="btn-copy btn btn-sm flex gap-1.5 shadow-sm shadow-black/10 tooltip tooltip-success">

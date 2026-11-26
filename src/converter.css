@@ -18,7 +18,7 @@
     @apply block text-slate-700 text-lg;
   }
 
-  textarea,
+  .ProseMirror,
   output {
     @apply block flex-1 bg-base-100 w-full my-2 px-2.5 py-2 min-h-12 rounded-md resize-none whitespace-pre-wrap;
     field-sizing: content;
